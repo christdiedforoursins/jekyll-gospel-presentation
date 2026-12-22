@@ -1,16 +1,35 @@
 <footer class="site-footer">
     <div class="wrapper">
-            <p>
-                <span>Have more questions or want to talk further?</span>
-                <a href="mailto:{{ site.email }}" class="footer-contact-link">Contact us by email</a> and I'll be glad to help.
-            </p>
+        <img class="footer-logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="40" height="40" loading="lazy">
+        <p class="footer-text">
+            Have more questions or want to talk further?
+            <a href="mailto:{{ site.email }}" class="footer-contact-link">Contact us by email</a> and I'll be glad to help.
+        </p>
     </div>
-    <button id="backToTop" title="Go to top">↑</button>
+
+    <button id="backToTop" type="button" title="Go to top" aria-label="Go to top">↑</button>
     <script>
-        const btn = document.getElementById('backToTop');
-        window.onscroll = () => {
-            btn.style.display = window.scrollY > 300 ? 'block' : 'none';
-        };
-        btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        (function () {
+            var btn = document.getElementById('backToTop');
+            var ticking = false;
+
+            function update() {
+                btn.classList.toggle('is-visible', window.scrollY > 400);
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    ticking = true;
+                    window.requestAnimationFrame(update);
+                }
+            }, { passive: true });
+
+            btn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            update();
+        })();
     </script>
 </footer>

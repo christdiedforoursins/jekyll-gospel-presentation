@@ -1,0 +1,623 @@
+/* ==========================================================================
+   The Gospel — stylesheet
+   1. Design tokens
+   2. Base & layout
+   3. Typography
+   4. Scripture quotes & callouts
+   5. Lists & FAQ
+   6. Hero & closing panel
+   7. Header & navigation
+   8. Footer & back-to-top
+   9. Video embeds
+   10. Responsive & motion
+   ========================================================================== */
+
+/* 1. Design tokens
+   ========================================================================== */
+:root {
+    /* Palette */
+    --color-bg: #fbfaf8;
+    --color-surface: #ffffff;
+    --color-ink: #17222e;
+    --color-text: #3c4753;
+    --color-muted: #64707d;
+    --color-accent: #2b6f73;
+    --color-accent-hover: #1f5457;
+    --color-accent-soft: #e7f0ef;
+    --color-verse-bg: #f6f3ec;
+    --color-callout-bg: #edf4f3;
+    --color-rule: #e7e2d9;
+    --color-gold: #d9b46a;
+
+    /* Typography */
+    --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+
+    /* Layout */
+    --content-width: 42rem;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 2px rgba(23, 34, 46, 0.05);
+    --shadow-md: 0 10px 28px rgba(23, 34, 46, 0.10);
+}
+
+/* 2. Base & layout
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.wrapper {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+main {
+    display: block;
+    padding-bottom: 1rem;
+}
+
+::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 50%;
+    z-index: 2000;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    transform: translate(-50%, -250%);
+    transition: transform 0.2s ease;
+}
+
+/* 3. Typography
+   ========================================================================== */
+h1, h2, h3 {
+    margin: 0;
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+h2 {
+    position: relative;
+    margin: 3.5rem 0 1.25rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 1.5rem;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 2.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+}
+
+h3 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.2rem;
+}
+
+p {
+    margin: 0 0 1.15rem;
+    text-wrap: pretty;
+}
+
+strong {
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.lede {
+    margin-bottom: 1.75rem;
+    color: var(--color-ink);
+    font-size: 1.2rem;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(43, 111, 115, 0.35);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-color: currentColor;
+}
+
+hr {
+    margin: 3rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+}
+
+/* 4. Scripture quotes & callouts
+   ========================================================================== */
+blockquote {
+    margin: 1.75rem 0;
+    padding: 1.15rem 1.5rem;
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-verse-bg);
+    color: #2e3a46;
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+blockquote p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+blockquote p + p {
+    margin-top: 0.75rem;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 0.6rem;
+    color: var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* Group back-to-back verses a little closer */
+blockquote + blockquote {
+    margin-top: -0.75rem;
+}
+
+.callout {
+    margin: 2rem 0;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid rgba(43, 111, 115, 0.18);
+    border-radius: var(--radius);
+    background: var(--color-callout-bg);
+    color: #21454a;
+    font-size: 1.03rem;
+    line-height: 1.65;
+}
+
+.callout strong {
+    color: #143d41;
+}
+
+
+.skip-link:focus {
+    transform: translate(-50%, 0);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 5. Lists & FAQ
+   ========================================================================== */
+ul, ol {
+    margin: 0 0 1.5rem;
+    padding-left: 1.35rem;
+}
+
+li {
+    margin-bottom: 0.65rem;
+    padding-left: 0.25rem;
+}
+
+li::marker {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+li > p {
+    margin-bottom: 0.75rem;
+}
+
+li > p:last-child {
+    margin-bottom: 0;
+}
+
+li blockquote {
+    margin: 1rem 0 0.25rem;
+}
+
+/* FAQ — each question/answer becomes a quiet card */
+.faq ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faq > ul > li {
+    margin: 0 0 1rem;
+    padding: 1.35rem 1.5rem 1.1rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.faq > ul > li > p:first-child {
+    margin-bottom: 0.45rem;
+    color: var(--color-ink);
+    font-size: 1.06rem;
+    line-height: 1.5;
+}
+
+/* The question is the opening <strong> of the answer paragraph: give it its own line */
+.faq > ul > li > p:first-child > strong:first-child {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1.06rem;
+    line-height: 1.45;
+}
+
+.faq ol {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+}
+
+.faq ol li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.2rem;
+}
+
+.faq blockquote {
+    margin: 1rem 0 0.15rem;
+    padding: 0.85rem 1.15rem;
+}
+
+.faq blockquote p {
+    font-size: 0.96rem;
+}
+
+.faq blockquote cite {
+    margin-top: 0.45rem;
+    font-size: 0.7rem;
+}
+
+/* 6. Hero
+   ========================================================================== */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3.5rem 0 2.25rem;
+    text-align: center;
+}
+
+.hero-logo {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    letter-spacing: -0.025em;
+}
+
+.hero-subtitle {
+    margin: 0.85rem 0 0;
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* Closing panel — gives the page a clear finish */
+.closing {
+    margin: 5rem 0 0;
+    padding: 2.75rem 2rem 3rem;
+    border-radius: var(--radius-lg);
+    background: radial-gradient(120% 120% at 50% 0%, #253a4c 0%, #17222e 68%);
+    text-align: center;
+}
+
+.closing h2 {
+    margin: 0 auto 1.25rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 0;
+    color: #ffffff;
+    font-size: 1.6rem;
+}
+
+.closing h2::after {
+    left: 50%;
+    bottom: 0;
+    width: 2.5rem;
+    height: 3px;
+    transform: translateX(-50%);
+    background: var(--color-gold);
+}
+
+.closing p {
+    max-width: 32rem;
+    margin: 0 auto;
+    color: #c6d2da;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* 7. Header & navigation
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-rule);
+    background: rgba(251, 250, 248, 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 0 0 auto;
+    color: var(--color-ink);
+    text-decoration: none;
+}
+
+.site-brand:hover {
+    color: var(--color-ink);
+    text-decoration: none;
+}
+
+.site-logo {
+    display: block;
+    width: 34px;
+    height: 34px;
+}
+
+.site-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.15rem;
+    margin: 0 -0.45rem;
+}
+
+.site-nav a {
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a.is-active {
+    color: var(--color-accent-hover);
+    background: var(--color-accent-soft);
+    text-decoration: none;
+}
+
+/* 8. Footer & back-to-top
+   ========================================================================== */
+.site-footer {
+    margin-top: 4.5rem;
+    padding: 2.5rem 0 3rem;
+    border-top: 1px solid var(--color-rule);
+    text-align: center;
+}
+
+.footer-logo {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 0.85rem;
+    opacity: 0.9;
+}
+
+.footer-text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.footer-contact-link {
+    font-weight: 700;
+}
+
+#backToTop {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 900;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+    box-shadow: var(--shadow-md);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s, background-color 0.2s ease;
+}
+
+#backToTop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+#backToTop:hover {
+    background: var(--color-accent);
+}
+
+/* 9. Video embeds
+   ========================================================================== */
+.embed-container {
+    position: relative;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 */
+    margin: 1.5rem 0 2rem;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #0d1117;
+    box-shadow: var(--shadow-md);
+}
+
+.embed-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 10. Responsive & motion
+   ========================================================================== */
+@media screen and (max-width: 700px) {
+    html {
+        scroll-padding-top: 7.5rem;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.6rem;
+        padding-bottom: 0.55rem;
+    }
+
+    .site-nav {
+        justify-content: center;
+        gap: 0.05rem;
+        margin: 0 -0.3rem;
+    }
+
+    .site-nav a {
+        padding: 0.3rem 0.4rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.01em;
+    }
+
+    .hero {
+        padding: 2.75rem 0 1.75rem;
+    }
+
+    .hero-logo {
+        width: 88px;
+        height: 88px;
+    }
+
+    h2 {
+        margin-top: 3rem;
+        font-size: 1.35rem;
+    }
+
+    .lede {
+        font-size: 1.12rem;
+    }
+
+    blockquote {
+        padding: 1rem 1.15rem;
+    }
+
+    .faq > ul > li {
+        padding: 1.15rem 1.2rem 1rem;
+    }
+
+    .closing {
+        margin-top: 3.5rem;
+        padding: 2.25rem 1.35rem 2.5rem;
+    }
+
+    .closing h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
