@@ -574,6 +574,16 @@ li blockquote {
         letter-spacing: 0.01em;
     }
 
+    /* Give the final link ("Response") its own line so the menu stays balanced */
+    .site-nav::after {
+        content: "";
+        flex-basis: 100%;
+    }
+
+    .site-nav a:last-child {
+        order: 1;
+    }
+
     .hero {
         padding: 2.75rem 0 1.75rem;
     }
