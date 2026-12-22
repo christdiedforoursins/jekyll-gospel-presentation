@@ -574,16 +574,6 @@ li blockquote {
         letter-spacing: 0.01em;
     }
 
-    /* Give the final link ("Response") its own line so the menu stays balanced */
-    .site-nav::after {
-        content: "";
-        flex-basis: 100%;
-    }
-
-    .site-nav a:last-child {
-        order: 1;
-    }
-
     .hero {
         padding: 2.75rem 0 1.75rem;
     }
@@ -617,6 +607,14 @@ li blockquote {
 
     .closing h2 {
         font-size: 1.4rem;
+    }
+}
+
+/* On narrow phones, drop the "The" from the menu labels so all five links
+   fit on one row instead of pushing "Response" onto a second line. */
+@media screen and (max-width: 420px) {
+    .nav-the {
+        display: none;
     }
 }
 

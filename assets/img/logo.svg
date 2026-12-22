@@ -1,17 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="logoTitle">
   <title id="logoTitle">Three crosses on a hill</title>
-  <!-- Hill -->
-  <path d="M0 63c10-6.6 21-10 32-10s22 3.4 32 10z" fill="#2b6f73"/>
-  <!-- Centre cross -->
-  <g fill="none" stroke="#17222e" stroke-width="3.2" stroke-linecap="round">
-    <path d="M32 18v35"/>
-    <path d="M25 28h14"/>
+  <g fill="none" stroke="#17222e" stroke-linecap="round">
+    <path d="M32 9v39 M24 21h16" stroke-width="4.5"/>
+    <path d="M15 24v28 M9.5 32h11 M49 24v28 M43.5 32h11" stroke-width="3.5"/>
   </g>
-  <!-- Outer crosses -->
-  <g fill="none" stroke="#17222e" stroke-width="2.4" stroke-linecap="round">
-    <path d="M17 33v22"/>
-    <path d="M12.5 39h9"/>
-    <path d="M47 33v22"/>
-    <path d="M42.5 39h9"/>
-  </g>
+  <path d="M4 55C13 49 22 46 32 46S51 49 60 55Q61 56 59.5 56H4.5Q3 56 4 55Z" fill="#2b6f73"/>
 </svg>

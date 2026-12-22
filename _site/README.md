@@ -7,7 +7,7 @@ This is a simple, single-page website designed to share a clear and concise expl
 ## Features
 
 - **Responsive Design:** The layout adapts to any screen size, from wide desktops down to small phones.
-- **Sticky Header & Navigation:** The site title (with the three-crosses logo) and section links stay visible while reading; the section you are currently reading is highlighted in the nav, and the nav wraps neatly on small screens.
+- **Sticky Header & Navigation:** The site title (with the three-crosses logo) and section links stay visible while reading; the section you are currently reading is highlighted in the nav, and the nav keeps all its links on a single row on small screens (the "The " prefixes are dropped on narrow phones to make room).
 - **Smooth Scrolling:** Links within the navigation scroll smoothly to their corresponding sections on the page.
 - **Scripture Pull Quotes:** Every verse is set apart in a serif quote block with its reference set in small caps, so it is easy to find and read.
 - **FAQ Cards:** Common questions are presented as simple, readable cards.
