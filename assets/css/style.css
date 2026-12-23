@@ -474,14 +474,6 @@ li blockquote {
     text-align: center;
 }
 
-.footer-logo {
-    display: block;
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 0.85rem;
-    opacity: 0.9;
-}
-
 .footer-text {
     margin: 0;
     color: var(--color-muted);

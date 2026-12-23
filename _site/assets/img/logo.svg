@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="logoTitle">
-  <title id="logoTitle">Three crosses on a hill</title>
-  <g fill="none" stroke="#17222e" stroke-linecap="round">
-    <path d="M32 9v39 M24 21h16" stroke-width="4.5"/>
-    <path d="M15 24v28 M9.5 32h11 M49 24v28 M43.5 32h11" stroke-width="3.5"/>
+  <title id="logoTitle">Three crosses on Calvary</title>
+  <!-- Crosses -->
+  <g fill="none" stroke="#17222e" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 7v42M22.5 19h19" stroke-width="4.5"/>
+    <path d="M13.5 23v29M7.5 32h12M50.5 23v29M44.5 32h12" stroke-width="3.5"/>
   </g>
-  <path d="M4 55C13 49 22 46 32 46S51 49 60 55Q61 56 59.5 56H4.5Q3 56 4 55Z" fill="#2b6f73"/>
+  <!-- Hill -->
+  <path d="M4 53.5C13 47.5 22.1 43 32 43s19 4.5 28 10.5c1.7 1.2.8 3.5-1.2 3.5H5.2C3.2 57 2.3 54.7 4 53.5Z" fill="#2b6f73"/>
+  <!-- Gentle foreground slope -->
+  <path d="M4 53.5C13 49.5 23 49.5 33 51s18.5 3.2 27 2.5c1.7 1.2.8 3.5-1.2 3.5H5.2C3.2 57 2.3 54.7 4 53.5Z" fill="#245c61"/>
 </svg>
